@@ -3,7 +3,7 @@ session_start();
 error_reporting(0);
 
 include 'db-connect.php';
-$id = $_GET['id'];
+$id = mysqli_real_escape_string($con, $_GET['id']);
 $fetchbook = "SELECT * FROM book WHERE id='$id'";
 $result = mysqli_query($con, $fetchbook);
 $bookrow = mysqli_num_rows($result);
